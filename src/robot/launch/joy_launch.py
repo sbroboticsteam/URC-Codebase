@@ -1,29 +1,23 @@
-import os
+"""Launch description for the joy node."""
+
 from launch import LaunchDescription
+from launch import LaunchService
 from launch_ros.actions import Node
 
-#ros2 launch joy_launch.py
-#do not run it using python3
-
-#source /opt/ros/lyrical/setup.bash
-#cd ~/Desktop/"Robotics team"/launch     (or whereever the launch folder is)
-#ros2 launch joy_launch.py
-
-#then do ros2 topic echo /joy in another terminal
 
 def generate_launch_description():
-    ld = LaunchDescription()
+    """Generate the launch description for the joy node."""
+    joy_node = Node(
+        package='joy',
+        executable='joy_node',
+        name='joy',
+        output='screen',
+    )
+
+    return LaunchDescription([
+        joy_node,
+    ])
 
 
-    talker = Node(
-        package = "joy",
-        executable = "joy_node",
-        name = "talker"
-    ) #Node 1 (ros2 run joy joy_node)
-
-
-
-
-    ld.add_action(talker)
-    return ld
-    #generate_launch_description returns a node talker
+if __name__ == '__main__':
+    LaunchService().execute(generate_launch_description())

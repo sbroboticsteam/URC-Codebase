@@ -16,13 +16,11 @@ class PWMNode(Node):
         self.declare_parameter('command_timeout_sec', 0.5)
         self.declare_parameter('neutral_pwm', 1500)
 
-        
         self.declare_parameter('L', 1000)
         self.declare_parameter('H', 2000)
 
         self.L = int(self.get_parameter('L').value)
         self.H = int(self.get_parameter('H').value)
-
 
         rate = float(self.get_parameter('publish_rate_hz').value)
         self.timeout = float(self.get_parameter('command_timeout_sec').value)
@@ -73,7 +71,7 @@ class PWMNode(Node):
         x = max(-1.0, min(1.0, x))  # Saturate to [-1, 1]
 
         return round(
-            (self.L + self.H) / 2 
+            (self.L + self.H) / 2
             + ((self.H - self.L) / 2) * x
         )
 
